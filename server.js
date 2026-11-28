@@ -17,8 +17,7 @@ if (errors.length > 0) {
   throw new Error(errors.join(' | '));
 }
 
-console.log('Environment variables validated successfully');const password=process.env.ADMIN_PASSWORD; if(!password||password.length<12||!process.env.DATABASE_URL) throw Error('Set DATABASE_URL and ADMIN_PASSWORD (12+ characters)');
-app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'","data:"]}}}));
+console.log('Environment variables validated successfully');app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'","data:"]}}}));
 app.use((req,res,next)=>{const expected=Buffer.from('admin:'+password);let actual=Buffer.from((req.headers.authorization||'').replace(/^Basic /i,''),'base64');if(actual.length!==expected.length||!crypto.timingSafeEqual(actual,expected)){res.set('WWW-Authenticate','Basic realm="Qrossborder"');return res.status(401).send('Authentication required');}res.set('Cache-Control','no-store');next()});
 app.use(express.json({limit:'100kb'}));app.use(express.static('public'));
 const specs={companies:['name','website','industry','status','notes'],contacts:['name','company_id','email','phone','role'],opportunities:['name','company_id','stage','hours','rate','next_date','notes'],partners:['name','email','country','level','skills','hours','status','notes'],requirements:['name','company_id','skills','hours','status','notes'],assignments:['name','company_id','partner_id','requirement_id','hours','rate','commission','model','status','start_date'],tasks:['name','company_id','partner_id','assignment_id','due_date','status','notes'],activities:['name','company_id','contact_id','notes','activity_date']};
