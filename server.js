@@ -1,6 +1,23 @@
 const express=require('express'), {Pool}=require('pg'), helmet=require('helmet'), crypto=require('crypto');
-const app=express(); const pool=new Pool({connectionString:process.env.DATABASE_URL});
-const password=process.env.ADMIN_PASSWORD; if(!password||password.length<12||!process.env.DATABASE_URL) throw Error('Set DATABASE_URL and ADMIN_PASSWORD (12+ characters)');
+const password = process.env.ADMIN_PASSWORD;
+
+const errors = [];
+
+if (!password) {
+  errors.push('ADMIN_PASSWORD is missing');
+} else if (password.length < 12) {
+  errors.push('ADMIN_PASSWORD is too short');
+}
+
+if (!process.env.DATABASE_URL) {
+  errors.push('DATABASE_URL is missing');
+}
+
+if (errors.length > 0) {
+  throw new Error(errors.join(' | '));
+}
+
+console.log('Environment variables validated successfully');const password=process.env.ADMIN_PASSWORD; if(!password||password.length<12||!process.env.DATABASE_URL) throw Error('Set DATABASE_URL and ADMIN_PASSWORD (12+ characters)');
 app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'","data:"]}}}));
 app.use((req,res,next)=>{const expected=Buffer.from('admin:'+password);let actual=Buffer.from((req.headers.authorization||'').replace(/^Basic /i,''),'base64');if(actual.length!==expected.length||!crypto.timingSafeEqual(actual,expected)){res.set('WWW-Authenticate','Basic realm="Qrossborder"');return res.status(401).send('Authentication required');}res.set('Cache-Control','no-store');next()});
 app.use(express.json({limit:'100kb'}));app.use(express.static('public'));
