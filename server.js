@@ -17,6 +17,10 @@ if (errors.length > 0) {
   throw new Error(errors.join(' | '));
 }
 
+const app = express();
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL
+});
 console.log('Environment variables validated successfully');app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'","data:"]}}}));
 app.use((req,res,next)=>{const expected=Buffer.from('admin:'+password);let actual=Buffer.from((req.headers.authorization||'').replace(/^Basic /i,''),'base64');if(actual.length!==expected.length||!crypto.timingSafeEqual(actual,expected)){res.set('WWW-Authenticate','Basic realm="Qrossborder"');return res.status(401).send('Authentication required');}res.set('Cache-Control','no-store');next()});
 app.use(express.json({limit:'100kb'}));app.use(express.static('public'));
