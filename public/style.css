@@ -5,3 +5,5 @@
 .agenda-actions{justify-content:flex-start}.agenda-actions button{margin:0}.primary{background:#b92d3d;border-color:#b92d3d} @media(max-width:760px){main,#view{width:100%;min-width:0}.toolbar>div{max-width:100%}.toolbar input{min-width:0;width:100%}.card strong{font-size:21px;overflow-wrap:anywhere}dialog{padding:14px;max-width:calc(100vw - 16px)}#fields{grid-template-columns:minmax(0,1fr)}.linked>div{min-width:0}.agenda-actions button{flex:1 1 125px}}
 
 .commercial .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0}.drop-target{outline:2px dashed #b52639}.deal[draggable=true]{cursor:grab}.contact-error{color:#b52639}.linked button{margin:3px}.commercial .toolbar{flex-wrap:wrap}
+
+.subnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.candidate-avatar{width:64px;height:64px;object-fit:cover;border-radius:50%}dialog form>label{margin:12px 0}dialog form>label input,dialog form>label textarea{width:100%}.linked>div:last-child{text-align:right}@media(max-width:760px){.linked>div:last-child{text-align:left}.subnav button{flex:1 1 auto}}
